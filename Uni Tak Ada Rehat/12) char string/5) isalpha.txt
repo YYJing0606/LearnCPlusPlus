@@ -1,0 +1,18 @@
+#include <iostream>
+#include <cctype>
+using namespace std;
+
+int main()
+{
+	char ch_in;
+	cout << "Enter a character: ";
+	cin >> ch_in;
+
+	if (isalpha(ch_in)) // check if alphabetic character
+	{
+		char ch_out = ch_in + 1; // b = a + 1
+		cout << "The next character is " << ch_out << endl;
+	}
+
+	return 0;
+}

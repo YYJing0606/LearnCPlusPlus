@@ -1,0 +1,42 @@
+#include <iostream>
+
+struct student {
+	std::string name;
+	int ID;
+};
+
+void printStudent(student student);
+// void printStudent(student &student);
+
+/*
+typedef struct {
+	std::string name;
+	int ID;
+} STUDENT;
+*/
+
+int main()
+{
+	student student1;
+	student1.name = "Spongebob";
+	student1.ID = 1;
+
+	student student2;
+	student2.name = "Patrick";
+	student2.ID = 2;
+
+	std::cout << student1.name << '\n';
+	std::cout << student1.ID << '\n';
+
+	std::cout << &student2 << '\n';
+	printStudent(student2);
+
+	return 0;
+}
+
+// void printStudent(student &student) {
+void printStudent(student student) {
+	std::cout << &student << '\n';
+	std::cout << student.name << '\n';
+	std::cout << student.ID << '\n';
+}

@@ -1,0 +1,43 @@
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main()
+{
+	char str1[8] = "abc";
+	int len = strlen(str1);
+	cout << len << endl;
+
+	char str2[8] = ""; // empty string
+	len = strlen(str2);
+	cout << len << endl;
+
+	char str3[8] = " "; // one space
+	len = strlen(str3);
+	cout << len << endl;
+
+	char str[8] = "abc";
+	len = strlen(&str[0]);
+	cout << len << endl;
+
+	//*********************************
+	char word[10];
+	cout << "Enter a word: ";
+	cin >> word;
+
+	int len = strlen(word);
+	cout << "The letters are:\n";
+	for (int i = 0; i < len; i++)
+		cout << word[i] << endl;
+
+	//*********************************
+	char word[20];
+	cout << "Enter a word: ";
+	cin >> word; // abc
+
+	int len = strlen(word);
+	for (int i = 0; i < len; i++)
+		cout << &word[i] << endl;
+
+	return 0;
+}

@@ -1,0 +1,298 @@
+﻿
+#include <iostream>
+#include <conio.h> // for _getch(), _kbhit()
+#include <windows.h> // for Sleep(), SetConsoleCursorPosition(), system("cls")
+#include <ctime>
+#include <string>
+
+using namespace std;
+
+#define W 60
+#define H 30
+#define U 72
+#define D 80
+#define L 75
+#define R 77
+#define ESC 27
+#define MAX_SNAKE_LENGTH 100 // Maximum length for the snake
+
+//barrier coord data preset
+int barrier_x[28] = { 47,4,47,4,47,4,47,4,4,15,4,15,15,15,15,15,15,15,15,15,36,37,38,39,40,41,42,43 };
+int barrier_y[28] = { 4,5,5,6,6,7,7,8,9,9,10,10,11,12,13,14,15,16,17,18,25,25,25,25,25,25,25,25 };
+
+struct point {
+    int x, y;
+};
+
+point snake[MAX_SNAKE_LENGTH]; // Array to store the snake's body
+int snakeLength = 1; // To keep track of the current length of the snake
+point food;
+int score = 0;
+int direction = R;
+bool gameOver = false;
+int level;
+int player_size;
+int current_player = 0;
+string name[4] = {};
+int player_score[4] = {};
+int highest_score = player_score[0];
+
+void initialize() {
+    snakeLength = 1; // Reset snake length to 1
+    snake[0] = { W / 2, H / 2 }; // Initialize the snake's head
+    srand((time(0)));
+    food.x = rand() % W;
+    food.y = rand() % H;
+}
+
+void GotoXY(int x, int y) {
+    COORD coord = { (SHORT)x, (SHORT)y };
+    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), coord);
+}
+
+void draw(int level) {
+    GotoXY(0, 0);
+
+    // draw the top border
+    for (int i = 0; i < W + 2; i++)
+        cout << "#";
+    cout << endl;
+
+    // draw the game area
+    for (int r = 0; r < H; r++) { // control height
+        for (int c = 0; c < W; c++) { // control width
+            if (c == 0) {
+                cout << "#"; // left border
+            }
+
+            if (c == snake[0].x && r == snake[0].y) {
+                cout << "O"; // draw the snake's head
+            }
+            else if (c == food.x && r == food.y) {
+                cout << "F"; // draw the food
+            }
+            else {
+                bool isBodyPart = false;
+                for (int k = 1; k < snakeLength; k++) {
+                    if (snake[k].x == c && snake[k].y == r) {
+                        cout << "o"; // draw the snake's body
+                        isBodyPart = true;
+                        break;
+                    }
+                }
+                if (level == 3) {
+                    for (int i = 0; i < 28; i++) {
+                        if (barrier_x[i] == c && barrier_y[i] == r) {
+                            cout << "#"; // create barrier
+                            isBodyPart = true;
+                            break;
+                        }
+                    }
+                }
+                if (!isBodyPart) cout << " "; // empty space
+            }
+
+            if (c == W - 1)
+            {
+                cout << "#";
+            } // right border
+        }
+
+        cout << endl;
+    }
+
+    // draw the bottom border
+    for (int i = 0; i < W + 2; i++)
+        cout << "#";
+    cout << endl;
+
+    cout << "Score: " << score << endl;
+    cout << "Player " <<( current_player +1) << " is playing...";
+}
+
+void input() // for the input from our keyboard 
+{
+    if (_kbhit()) {
+        int key = _getch();
+        switch (key) {
+        case 'w': if (direction != 'S') direction = 'W'; break;
+        case 's': if (direction != 'W') direction = 'S'; break;
+        case 'a': if (direction != 'D') direction = 'A'; break;
+        case 'd': if (direction != 'A') direction = 'D'; break;
+        case ESC: gameOver = true; break;
+        }
+    }
+}
+
+void logic(int level) {
+    point prev = snake[0];
+    point next = prev;
+    point food_next;
+
+    switch (direction) {
+    case 'W': next.y--; break;
+    case 'S': next.y++; break;
+    case 'A': next.x--; break;
+    case 'D': next.x++; break;
+    }
+
+
+    //allow snake pass trough wall (level 1）
+    if (level == 1) {
+        if (snake[0].x >= W) {
+            next.x = 0;
+        }
+        else if (snake[0].x < 0) {
+            next.x = (W - 1);
+        }
+        else if (snake[0].y >= H) {
+            next.y = 0;
+        }
+        else if (snake[0].y < 0) {
+            next.y = H - 1;
+        }
+    }
+    //check for collision with walls (level 2 & 3）
+    else {
+        if (next.x < 0 || next.x >= W || next.y < 0 || next.y >= H) {
+            gameOver = true;
+            return;
+        }
+
+    }
+
+    if (level == 3) {
+        if (!(snake[0].x == food.x && snake[0].y == food.y)) {
+            int food_direction = rand() % 4;
+            switch (food_direction) {
+            case 0:if ((food.x + 1) != 0) { food.x=food.x + 1; }; break;
+            case 1:if ((food.x - 1) != W) { food.x=food.x - 1; }; break;
+            case 2:if ((food.y - 1) != 0) { food.y=food.y - 1; }; break;
+            case 3:if ((food.y + 1) != H) { food.y=food.y + 1; }; break;
+            }
+        }
+    }
+    // check for collision with the snake's own body
+    for (int i = 1; i < snakeLength; i++) {
+        if (snake[i].x == next.x && snake[i].y == next.y) //two part of body of snake overlap in same coordinate
+        {
+            gameOver = true;
+            return;
+        }
+    }
+
+    // move the snake
+    for (int i = snakeLength - 1; i > 0; i--) {
+        snake[i] = snake[i - 1];
+    }
+    snake[0] = next;
+
+    // check if snake eats the food
+    if (snake[0].x == food.x && snake[0].y == food.y) {
+        score += 10;
+
+        if (snakeLength < MAX_SNAKE_LENGTH) {
+            snake[snakeLength++] = next; // Add new segment to the snake
+        }
+        food.x = rand() % W;
+        food.y = rand() % H;
+    }
+
+    if (level == 3) {
+        for (int i = 0; i < 28; i++) {
+            //prevent food collision with barrier
+            if (barrier_x[i] == food.x && barrier_y[i] == food.y) {
+                food.x = rand() % W;
+                food.y = rand() % H;
+            }
+            // check collosion with barrier
+            if (snake[0].x == barrier_x[i] && snake[0].y == barrier_y[i]) {
+                gameOver = true;
+                return;
+            }
+        }
+    }
+    
+}
+
+void level_of_game() {
+    
+    cout << "Choose your difficulty" << "\n\n1.Easy\n\n2.Normal\n\n3.Hard"
+        << "\n\nEnter code(1,2,3):"; // not yet appear
+    cin >> level; // function require (pending) will be inside menu}
+    while ((level != 1) && (level != 2) && (level != 3)) {
+        cin.clear(level);
+        cout << "\nPlease enter a valid input :D";
+        cout << "Choose your difficulty" << "\n\n1.Easy\n\n2.Normal\n\n3.Hard"
+            << "\n\nEnter code(1,2,3):";
+        cin >> level;
+        
+    }// avoid invalid input(just idea ,waiting menu part)
+    
+}
+
+
+int speed_of_game(int level) {
+    int speed = 100;
+    switch (level) {
+    case 1: speed = 150; break;
+    case 2: speed = 100; break;
+    case 3: speed = 75; break;
+    }
+    return speed;
+}
+
+void muliple_player(){
+    string name_t;
+    cout << "Please enter the number of player(1 to 4):";
+    cin >> player_size;
+    cin.ignore();
+
+    for (int i = 0; i < player_size; i++) {
+        cout << "\nPlease enter player " << (i + 1) << " name:";
+        getline(cin, name_t);
+        name[i] = name_t;
+    }
+}
+
+void player_data() {
+    
+     current_player = current_player + 1;
+     player_score[current_player] = score;
+     
+     if (current_player > 0) {
+         if (player_score[current_player] > highest_score) {
+             highest_score = player_score[current_player];
+         }
+     }
+     gameOver = false;
+}
+
+int main() {
+    
+    muliple_player();
+    level_of_game();
+    int speed = speed_of_game(level);
+   
+    
+
+    for (int i = 0; i < player_size; i++) {
+        initialize();
+        while (!gameOver) {
+            draw(level);
+            input();
+            logic(level);
+            Sleep(speed); // use to control game speed (lower number will increase speed)
+        }
+        player_data();
+    }
+
+    cout << "\nGameOver :D";
+    for (int i = 0; i < player_size; i++) {
+
+        cout << "\nPlayer( " << name[i] << ")score:" << player_score[i];
+    }
+    cout << "\n\nHighest score:" << highest_score<<"\n";
+    system("pause");
+    return 0;
+}

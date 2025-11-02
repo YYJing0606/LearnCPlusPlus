@@ -1,0 +1,25 @@
+#include <iostream>
+using namespace std;
+
+int main(void)
+{
+	short a;
+	a = -32768;
+	cout << a << endl;
+	a = 32767;
+	cout << a << endl;
+
+	long int b;
+	b = -2147483648;
+	cout << b << endl;
+	b = 2147483647;
+	cout << b << endl;
+
+	long long int c;
+	c = -9223372036854775807;
+	cout << c << endl;
+	c = 9223372036854775806;
+	cout << c << endl;
+
+	return 0;
+}

@@ -1,0 +1,34 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main()
+{
+	char str[9];
+	cin >> str;
+	cout << endl;
+
+	for (int i = 0; i < 9; i++)
+		cout << str[i];
+	cout << endl << endl;
+
+	cout << "|" << str << "|";
+	cout << endl << endl;
+
+	cout << "|" << right << setw(10) << str << "|";
+	cout << endl << endl;
+
+	cout << "|" << left << setw(10) << str << "|";
+	cout << endl << endl;
+
+	cout << &str[0];
+	cout << endl << endl;
+
+	cout << &str[1];
+	cout << endl << endl;
+
+	cout << &str[2];
+	cout << endl << endl;
+
+	return 0;
+}

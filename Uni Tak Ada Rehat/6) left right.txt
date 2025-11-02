@@ -1,0 +1,22 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main(void)
+{
+	double n = 123.456;
+	cout << n << endl;
+	cout << fixed;
+	cout << setw(12) << n << endl;
+	cout << setw(12) << left << n << endl;
+	cout << setw(12) << right << n << endl;
+
+	//cout.unsetf(ios::left); can disable left command
+	int x = 123;
+	cout << left << x << endl;
+	cout << setw(8) << x << endl;
+	cout.unsetf(ios::left);
+	cout << setw(8) << x << endl;
+
+	return 0;
+}

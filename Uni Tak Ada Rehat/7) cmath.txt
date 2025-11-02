@@ -1,0 +1,88 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+void Lecture_Page_8()
+{
+	double a;
+	cout << "Enter a number: ";
+	cin >> a;
+
+	cout << "Square root of " << a << " is " << sqrt(a) << endl;
+}
+
+void Lecture_Page_10_a()
+{
+	int a;
+	cout << "Enter a number: ";
+	cin >> a;
+
+	cout << "Absolute of " << a << " is " << abs(a) << endl;
+}
+
+void Lecture_Page_10_b()
+{
+	double a;
+	cout << "Enter a number: ";
+	cin >> a;
+
+	cout << "Absolute of " << a << " is " << fabs(a) << endl;
+}
+
+void Lecture_Page_10_c()
+{
+	double a, b;
+	cout << "Enter two number: ";
+	cin >> a >> b;
+
+	cout << a << " power " << b << " is " << pow(a, b) << endl;
+}
+
+void Lecture_Page_11_a()
+{
+	double a;
+	cout << "Enter a number: ";
+	cin >> a;
+
+	cout << ceil(a) << " is not less than " << a << endl;
+}
+
+void Lecture_Page_11_b()
+{
+	double a;
+	cout << "Enter a number: ";
+	cin >> a;
+
+	cout << floor(a) << " is not greater than " << a << endl;
+}
+
+void Lecture_Page_12()
+{
+	double a;
+	cout << "Enter a number: ";
+	cin >> a;
+
+	cout << "sine of angle " << a << " is " << sin(a) << endl;
+	cout << "sosine of angle " << a << " is " << cos(a) << endl;
+	cout << "tangent of angle " << a << " is " << tan(a) << endl;
+	cout << "base-10 logarithm of " << a << " is " << log10(a) << endl;
+}
+
+int main(void)
+{
+	Lecture_Page_8();
+	cout << endl;
+	Lecture_Page_10_a();
+	cout << endl;
+	Lecture_Page_10_b();
+	cout << endl;
+	Lecture_Page_10_c();
+	cout << endl;
+	Lecture_Page_11_a();
+	cout << endl;
+	Lecture_Page_11_b();
+	cout << endl;
+	Lecture_Page_12();
+	cout << endl;
+	return 0;
+}

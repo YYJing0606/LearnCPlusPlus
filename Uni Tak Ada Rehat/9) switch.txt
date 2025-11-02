@@ -1,0 +1,71 @@
+#include <iostream>
+using namespace std;
+
+void Page_18()
+{
+	int printFlag;
+
+	cout << "Enter the case you want(0, 1, 2): ";
+	cin >> printFlag;
+
+	switch (printFlag)
+	{
+	case 1: cout << "This is case 1\n";
+	case 2: cout << "This is case 2\n";
+	default: cout << "This is default\n";
+	}
+}
+
+void Page_19_20()
+{
+	int printFlag;
+
+	cout << "Enter the case you want(0, 1, 2): ";
+	cin >> printFlag;
+
+	switch (printFlag)
+	{
+	case 1:
+		cout << "This is case 1\n";
+		break;
+	case 2:
+		cout << "This is case 2\n";
+		break;
+	default:
+		cout << "This is default\n";
+		break;
+	}
+}
+
+void Page_21()
+{
+	char ship_class;
+
+	cout << "Enter the ship class you want, b/B is Battleship, c/C is Cruiser, 0 is unknown ship class: ";
+	cin >> ship_class;
+
+	switch (ship_class)
+	{
+	case 'B':
+	case 'b':
+		cout << "Battleship\n";
+		break;
+	case 'C':
+	case 'c':
+		cout << "Cruiser\n";
+		break;
+	default:
+		cout << "Unknown ship class " << ship_class << endl;
+		break;
+	}
+}
+
+int main()
+{
+	Page_18();
+	cout << endl;
+	Page_19_20();
+	cout << endl;
+	Page_21();
+	return 0;
+}

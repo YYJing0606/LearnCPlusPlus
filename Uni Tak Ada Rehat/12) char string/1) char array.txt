@@ -1,0 +1,18 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+	char letters[5];
+
+	letters[0] = 'a';
+	letters[1] = 'p';
+	letters[2] = 'p';
+	letters[3] = 'l';
+	letters[4] = 'e';
+
+	for (int i = 0; i < 5; i++)
+		cout << letters[i];
+
+	return 0;
+}

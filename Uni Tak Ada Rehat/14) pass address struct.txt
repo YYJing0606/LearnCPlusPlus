@@ -1,0 +1,65 @@
+#include <iostream>
+using namespace std;
+
+typedef struct
+{
+	int numerator;
+	int denominator;
+} FRACTION;
+
+void get_fractions(FRACTION* p_fr1, FRACTION* p_fr2);
+FRACTION multiply(FRACTION f1, FRACTION f2);
+void display(FRACTION f);
+
+int main(void)
+{
+	FRACTION f1;
+	FRACTION f2;
+	
+	get_fractions(&f1, &f2);
+
+	// Compute the result of the multiplication of the two fractions
+	FRACTION f3;
+	f3 = multiply(f1, f2);
+
+	cout << "Result of " << f1.numerator << "/"
+		 << f1.denominator << " x "
+		 << f2.numerator << "/" << f2.denominator
+		 << " is " << f3.numerator << "/"
+		 << f3.denominator << endl;
+
+	display(f1);
+	display(f2);
+	display(f3);
+
+	return 0;
+}
+
+void get_fractions(FRACTION* p_fr1, FRACTION* p_fr2)
+{
+	int num, denom;
+	cout << "Enter fraction 1 numerator & denominator: ";
+	cin >> num >> denom;
+	(*p_fr1).numerator = num;
+	(*p_fr1).denominator = denom;
+
+	cout << "Enter fraction 2 numerator & denominator: ";
+	cin >> num >> denom;
+	(*p_fr2).numerator = num;
+	(*p_fr2).denominator = denom;
+}
+
+FRACTION multiply(FRACTION f1, FRACTION f2)
+{
+	FRACTION r;
+	r.numerator = f1.numerator * f2.numerator;
+	r.denominator = f1.denominator * f2.denominator;
+	return r;
+}
+
+void display(FRACTION f)
+{
+	cout << "Fraction is " << f.numerator
+		 << "/" << f.denominator << endl;
+	return;
+}

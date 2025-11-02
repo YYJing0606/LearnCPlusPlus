@@ -1,0 +1,25 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main(void)
+{
+	double n = 123.2356;
+	cout << setprecision(2) << n << endl;	//1.2e+002
+	cout << setprecision(3) << n << endl;	//123
+	cout << setprecision(4) << n << endl;	//123.2
+	cout << setprecision(5) << n << endl;	//123.24
+	cout << setprecision(6) << n << endl;	//123.236
+	cout << setprecision(7) << n << endl;	//123.2356
+	cout << setprecision(8) << n << endl;	//123.2356
+
+	//fixed makes the setprecision start to read from decimal point
+	double n = 123.2356;
+	cout << fixed;
+	cout << setprecision(2) << n << endl;	//123.23
+	cout << setprecision(3) << n << endl;	//123.235
+	cout << setprecision(4) << n << endl;	//123.2356
+	cout << setprecision(5) << n << endl;	//123.23560
+
+	return 0;
+}

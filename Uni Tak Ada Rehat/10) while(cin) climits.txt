@@ -1,0 +1,83 @@
+#include <iostream>
+using namespace std;
+
+void Page_16_17_18()
+#define PASS_SCORE 50
+{
+	int num_stud; // input – number of students
+	cout << "Enter number of students to process: ";
+	cin >> num_stud;
+
+	int test_score; // input – test score 
+	int passes = 0; // count number of passes
+	int failures = 0; // count number of failures
+	int total_score = 0; // total of test scores
+
+	for (int count = 1; count <= num_stud; count++)
+	{
+		cout << "Enter test score " << count << ": ";
+		cin >> test_score;
+
+		if (test_score >= PASS_SCORE)
+			passes++;
+		else
+			failures++;
+
+		total_score += test_score;
+	}
+	cout << "Number of passes: " << passes << endl;
+	cout << "Number of failures: " << failures << endl;
+
+	double ave_score = (double)total_score / num_stud;
+	cout << "Average of test scores: " << ave_score << endl;
+}
+
+void Page_24()
+{
+	int number;
+
+	cout << "Enter a set of numbers.\n";
+	cout << "Press control-z when no more.\n";
+	cout << "Enter first number: ";
+	cin >> number;
+	while (cin)
+	{
+		cout << "Enter next number: ";
+		cin >> number;
+	}
+}
+
+void Page_28_29()
+#include <climits> // for INT_MIN
+{
+	int number; // input
+	int highest; // output
+
+	highest = INT_MIN; // set to lowest int
+
+	cout << "Enter a set of numbers.\n";
+	cout << "Press control-z when no more.\n";
+	cout << "Enter first number: ";
+	cin >> number;
+	while (cin)
+	{
+		if (number > highest)
+			highest = number;
+		cout << "Enter next number: ";
+		cin >> number;
+	}
+	if (highest != INT_MIN)
+		cout << "Highest is " << highest << endl;
+}
+
+int main()
+{
+	//Page_16_17_18();
+	cout << endl;
+	//Page_24();
+	cout << endl;
+	Page_28_29();
+	cout << endl;
+
+	return 0;
+}

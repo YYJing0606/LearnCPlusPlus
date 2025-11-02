@@ -1,0 +1,86 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+typedef struct
+{
+	char name[31];
+	double pay_rate;
+	int hours_worked;
+	double pay;
+} EMPLOYEE;
+
+void read_data(EMPLOYEE emps[], int num_emps);
+double compute_pay(EMPLOYEE emps[], int num_emps);
+void display_report(EMPLOYEE emps[], int num_emps, double total);
+
+int main(void)
+{
+	int num_emps;
+	cout << "Enter number of employees: ";
+	cin >> num_emps;
+
+	EMPLOYEE emps[50];
+	read_data(emps, num_emps);
+	double total_pay = compute_pay(emps, num_emps);
+	display_report(emps, num_emps, total_pay);
+
+	return 0;
+}
+
+/*
+Read name, pay rate, and hours worked for
+each employee
+*/
+void read_data(EMPLOYEE emps[], int num_emps)
+{
+	for (int i = 0; i < num_emps; i++)
+	{
+		// clear the contents of the buffer
+		fflush(stdin);
+
+		cout << "Enter name: ";
+		cin.get(emps[i].name, 31);
+
+		cout << "Enter pay rate: ";
+		cin >> emps[i].pay_rate;
+
+		cout << "Enter hours worked: ";
+		cin >> emps[i].hours_worked;
+	}
+	return;
+}
+
+/*
+Compute the pay for each employee
+Compute and return total pay for all employees
+*/
+double compute_pay(EMPLOYEE emps[], int num_emps)
+{
+	double total_pay = 0.0;
+	for (int i = 0; i < num_emps; i++)
+	{
+		emps[i].pay = emps[i].pay_rate * emps[i].hours_worked;
+		total_pay += emps[i].pay;
+	}
+	return total_pay;
+}
+
+/*
+Display pay report showing employee names and pay for
+each employee and total pay for all employees
+*/
+void display_report(EMPLOYEE emps[], int num_emps, double total)
+{
+	cout << "\nEmployee Pay Report\n";
+	for (int i = 0; i < num_emps; i++)
+	{
+		cout << left << emps[i].name << "\t"
+			 << right << setw(8)
+			 << fixed << setprecision(2)
+			 << emps[i].pay << endl;
+	}
+	cout << "\nTotal pay\t" << setw(8)
+		 << fixed << setprecision(2) << total << endl;
+	return;
+}

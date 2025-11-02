@@ -1,0 +1,58 @@
+#include <iostream>
+
+class Car {
+	public:
+		std::string make;
+		std::string model;
+		int year;
+		std::string color;
+
+	Car(std::string make, std::string model, int year, std::string color) {
+		this->make = make;
+		this->model = model;
+		this->year = year;
+		this->color = color;
+	}
+
+	/*
+	Car(std::string w, std::string x, int y, std::string z) {
+		make = w;
+		model = x;
+		year = y;
+		color = z;
+	}
+	*/
+
+	//// overload constructor
+	Car(std::string make, std::string model, int year) {
+		this->make = make;
+		this->model = model;
+		this->year = year;
+	}
+
+	Car() {
+	}
+};
+
+int main() {
+
+	////constructor =  special method that is automatically called when an object is instantiated
+	////		 useful for assigning values to attributes as arguments
+
+	Car car1("Chevy", "Corvette", 2022, "blue");
+	Car car2("Ford", "Mustang", 2023, "red");
+	Car car3("Toyota", "Camry", 2021);
+	Car car4;
+
+	std::cout << car1.make << '\n';
+	std::cout << car1.model << '\n';
+	std::cout << car1.year << '\n';
+	std::cout << car1.color << '\n';
+
+	//// overload constructor
+	std::cout << car3.make << '\n';
+	std::cout << car3.model << '\n';
+	std::cout << car3.year << '\n';
+
+	return 0;
+}

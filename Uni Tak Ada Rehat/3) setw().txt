@@ -1,0 +1,16 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main(void)
+{
+	int n, x;
+
+	n = 234;
+	cout << setw(4) << n << endl; //default right align
+
+	x = -234;
+	cout << setw(5) << x;
+
+	return 0;
+}

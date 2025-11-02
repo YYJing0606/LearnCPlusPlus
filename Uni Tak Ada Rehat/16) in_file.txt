@@ -1,0 +1,26 @@
+#include <iostream>
+#include <fstream>
+
+using namespace std;
+
+int main(void)
+{
+	ifstream in_file("numbers.txt");
+
+	if (!in_file)
+		cout << "Error opening file\n";
+	else
+	{
+		int number;
+		cout << "The numbers from the file are:\n";
+		in_file >> number; // initialisation
+
+		while (in_file) // testing
+		{
+			cout << number << endl; // actions
+			in_file >> number; // updating
+		}
+		in_file.close();
+	}
+	return 0;
+}

@@ -1,0 +1,41 @@
+#include <iostream>
+
+int main()
+{
+	std::string cars[] = { "Corvette", "Mustang", "Camry" };
+	cars[0] = "BMW";
+
+	std::cout << cars[0] << '\n';
+
+	// for (int i = 0; i < sizeof(cars) / sizeof(cars[0]); i++)
+	for (int i = 0; i < sizeof(cars) / sizeof(std::string); i++)
+		std::cout << cars[i] << '\n';
+
+	std::cout << std::endl;
+
+	std::string pcs[2];
+	pcs[0] = "MSI";
+	pcs[1] = "ACER";
+
+	//// foreach loop = loop that eases the traversal over an 
+	//// 		  iterable data set
+	for (std::string pc : pcs)
+		std::cout << pc << std::endl;
+
+	std::cout << std::endl;
+
+	std::string cars2[][3] = {{"Mustang", "Escape", "F-150"},
+				{"Corvette", "Equinox", "Silverado"},
+				{"Challenger", "Durango", "Ram 1500"}};
+
+	int rows = sizeof(cars2) / sizeof(cars2[0]);
+	int columns = sizeof(cars2[0]) / sizeof(cars2[0][0]);
+
+	for (int i = 0; i < rows; i++) {
+		for (int j = 0; j < columns; j++) {
+			std::cout << cars2[i][j] << " ";
+		}
+		std::cout << '\n';
+	}
+	return 0;
+}

@@ -1,0 +1,12 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+	char ch = 'a';
+
+	cout << "Character is " << ch << endl;
+	cout << "Its ASCII code is " << (int)ch << endl;
+
+	return 0;
+}

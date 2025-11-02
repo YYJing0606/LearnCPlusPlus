@@ -1,0 +1,48 @@
+#include <iostream>
+#include <cctype>
+using namespace std;
+
+int main()
+{
+	char ch;
+
+	cout << "Enter a character: ";
+	cin >> ch;
+
+	if (isalpha(ch))
+		cout << "It is an alphabet";
+	else if (isdigit(ch))
+		cout << "It is a digit";
+	else
+		cout << "Not alphabet or digit";
+
+	return 0;
+}
+/*
+isalpha
+Checks if the character is an alphabetic character (a-z or A-Z)
+
+isdigit
+Checks if the character is a digit (0-9)
+
+isalnum
+Checks if the character is an alphabetic (a-z or A-Z) or numeric (0-9) character
+
+Ispunct
+Check if character is a punctuation character (',', '!', '?', etc)
+
+isupper
+Checks if the character is an uppercase alphabetic character (A-Z)
+
+islower
+Checks if the character is a lowercase alphabetic character (a-z)
+
+isspace
+Checks if the character is a whitespace ( blank space (' '), horizontal tab ('\t'), line feed ('\n'), vertical tab ('\v'), form feed ('\f'), or carriage return ('\r') )
+
+toupper
+Converts lowercase to uppercase. If not lowercase, returns it unchanged.
+
+tolower
+Converts uppercase to lowercase. If not uppercase, returns it unchanged.
+*/

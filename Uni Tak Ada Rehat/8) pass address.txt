@@ -1,0 +1,22 @@
+#include <iostream>
+using namespace std;
+
+void update(int* a_ptr, int* b_ptr)
+{
+	*a_ptr = *a_ptr + 2;
+	*b_ptr = *b_ptr / *a_ptr;
+	return;
+}
+
+int main(void)
+{
+	int a, b;
+
+	a = 2;
+	b = 6;
+	update(&a, &b);
+
+	cout << a << " " << b << endl;
+
+	return 0;
+}

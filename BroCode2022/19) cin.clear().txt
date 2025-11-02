@@ -1,0 +1,19 @@
+#include <iostream>
+
+int main()
+{
+	int choice = 0;
+
+	do {
+	std::cout << "Enter 1 to exit: ";
+	std::cin >> choice;
+	
+	//// if user input a string like "pizza" will cause unlimited loop
+	//// to fix it just add command below 2 lines
+	std::cin.clear();
+	fflush(stdin);
+
+	} while (choice != 1);
+
+	return 0;
+}

@@ -1,0 +1,16 @@
+#include <iostream>
+using namespace std;
+
+int main(void)
+{
+	cout << "Hello \n Niko Bellic \n" << endl;
+	cout << "Hello \t Niko Bellic \n" << endl;
+	cout << "Hello\b Niko Bellic \n" << endl;
+	cout << "Hello\r Niko Bellic \n" << endl;
+	cout << "Hello \\ Niko Bellic \n" << endl;
+	cout << "Hello \'lol\' Niko Bellic \n" << endl;
+	cout << "Hello \"lol\" Niko Bellic \n" << endl;
+	return 0;
+}
+/* (\n is change line) (\t is like tab) (\b is like backspace the word before) (\r is like delete the word before)
+(\\ is \) (\' is ') (\" is ")*/

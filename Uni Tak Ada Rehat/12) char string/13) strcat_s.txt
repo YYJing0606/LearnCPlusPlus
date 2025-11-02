@@ -1,0 +1,21 @@
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main()
+{
+	char s1[14] = "CON";
+	char s2[14] = "CATENATION";
+	cout << "s1 = " << s1 << endl << "s2 = " << s2 << endl << endl;
+
+	strcat_s(s1, s2); // strcat_s(paste, copy);
+	cout << "s1 = " << s1 << endl << "s2 = " << s2 << endl << endl;
+
+	char s3[14] = "CON";
+	char s4[14] = "CATENATION";
+
+	strncat_s(s3, s4, 4); // strncat_s(paste, copy, in front 3 word);
+	cout << "s3 = " << s3 << endl << "s4 = " << s4 << endl << endl;
+
+	return 0;
+}

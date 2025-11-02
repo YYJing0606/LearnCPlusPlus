@@ -1,0 +1,23 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+	char str[50];
+	cin.get(str, 50);
+
+	cout << str;
+
+	//****************************************
+	char line[80];
+	cout << "Enter a line of text:\n";
+	cin.get(line, 80);
+
+	int spaces = 0;
+	for (int i = 0; line[i] != '\0'; i++)
+		if (line[i] == ' ')
+			spaces++;
+	cout << "Number of spaces is " << spaces;
+
+	return 0;
+}

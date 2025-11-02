@@ -1,0 +1,42 @@
+#include <iostream>
+#include <iomanip>
+#include <fstream>
+#include <cstdlib>
+using namespace std;
+
+int main(void)
+{
+	ifstream in_file("paydata.txt");
+	ofstream out_file("payreport.txt");
+
+	if (!in_file)
+		cout << "Error opening input file\n";
+	else if (!out_file)
+		cout << "Error opening output file\n";
+	else
+	{
+		int id, hours_worked;
+		double pay_rate, pay, total_pay = 0.0;
+		out_file << "Emp ID\t Pay\n";
+
+		in_file >> id; // initialisation
+		while (in_file) // testing
+		{
+			// actions
+			in_file >> pay_rate >> hours_worked;
+			pay = pay_rate * hours_worked;
+			out_file << left << setw(4) << id << "\t"
+					 << right << setw(8) << fixed
+					 << setprecision(2) << pay
+					 << endl;
+			total_pay += pay;
+			in_file >> id; // after-action update
+		}
+		out_file << "Total\t" << right << setw(8)
+				 << fixed << setprecision(2)
+				 << total_pay;
+		in_file.close();
+		out_file.close();
+	}
+	return 0;
+}

@@ -1,0 +1,53 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+	int a = 5;
+	int b = 11;
+	int x, y;
+
+	x = ++a; // a will plus 1 first then copy to x
+	y = --b;
+
+	cout << "a = 5, b = 11, x = ++a, y = --b: " << a << " " << b << " " << x << " " << y << endl << endl;
+
+	a = 5;
+	b = 11;
+	x = 0;
+	y = 0;
+
+	x = a++; // a will copy to x first then a plus 1
+	y = b--;
+
+	cout << "a = 5, b = 11, x = a++, y = b--: " << a << " " << b << " " << x << " " << y << endl << endl;
+
+	int c = 4;
+	cout << "c is " << c << endl;
+	cout << "c++ is " << c++ << endl;
+	cout << "++c is " << ++c << endl << endl;
+
+	x = 2;
+	y = 3;
+	c = 0;
+	c = x-- - y--;
+	cout << "c = x-- - y-- is " << c << endl;
+	cout << "x = " << x << endl;
+	cout << "y = " << y << endl << endl;
+
+	x = 2;
+	y = 3;
+	c = 0;
+	c = ++x + ++y;
+	cout << "c = ++x + ++y is " << c << endl;
+	cout << "x = " << x << endl;
+	cout << "y = " << y << endl << endl;
+
+	int d[5] = { 2, 4, 6, 8, 9 };
+	int i = 2;
+
+	cout << "d[i]++ = " << d[i]++ << endl; // 6 change to 7
+	cout << "d[i++] = " << d[i++] << endl; // i is 2 and change to 3 so read 7
+
+	return 0;
+}

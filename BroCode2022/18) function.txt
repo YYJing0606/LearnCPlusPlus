@@ -1,0 +1,64 @@
+#include <iostream>
+
+//// include function, return, overloaded functions, scope
+
+//// global scope
+int date = 6;
+
+std::string concatStrings(std::string string1, std::string string2);
+int get_age();
+void happyBirthday();
+void happyBirthday(std::string birthdayperson, int age);
+
+int main()
+{
+	//// function = a block of reusable code
+
+	std::string firstName = "Yeo";
+	std::string lastName = "YJ";
+	std::string fullName;
+	int age;
+
+	fullName = concatStrings(firstName, lastName);
+
+	age = get_age();
+
+	// happyBirthday();
+	happyBirthday(fullName, age);
+
+	int date = 7;
+
+	std::cout << "Today is " << date << std::endl;
+	std::cout << "Today is " << ::date << std::endl;
+
+	return 0;
+}
+
+std::string concatStrings(std::string string1, std::string string2) {
+	return string1 + " " + string2;
+}
+
+int get_age() {
+	int age;
+
+	std::cout << "Enter your age before: ";
+	std::cin >> age;
+
+	return age + 1;
+}
+
+//// overloaded functions
+void happyBirthday() {
+	std::cout << "Happy Birthday to you" << '\n';
+	std::cout << "Happy Birthday to you" << '\n';
+	std::cout << "Happy Birthday to you " << '\n';
+	std::cout << "Happy Birthday to you" << '\n';
+}
+
+void happyBirthday(std::string birthdayperson, int age) {
+	std::cout << "Happy Birthday to " << birthdayperson << '\n';
+	std::cout << "Happy Birthday to " << birthdayperson << '\n';
+	std::cout << "Happy Birthday dear " << birthdayperson << '\n';
+	std::cout << "Happy Birthday to " << birthdayperson << '\n';
+	std::cout << "You are " << age << " years old!\n";
+}

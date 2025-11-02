@@ -1,0 +1,14 @@
+#include <iostream>
+using namespace std;
+
+int main(void)
+{
+	double n = 123.456789;
+	cout << n << endl;		//123.457 n
+	cout << fixed;
+	cout << n << endl;		//123.456789 fixed
+	cout << scientific;
+	cout << n << endl;		//1.234568e+002 scientific
+
+	return 0;
+}

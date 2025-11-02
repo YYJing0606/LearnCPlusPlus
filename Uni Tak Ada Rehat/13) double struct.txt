@@ -1,0 +1,36 @@
+#include <iostream>
+using namespace std;
+
+typedef struct
+{
+	int month;
+	int day;
+	int year;
+} DATE;
+
+typedef struct
+{
+	char name[31];
+	int id;
+	DATE date_joined;
+} EMPLOYEE;
+
+int main(void)
+{
+	EMPLOYEE emp;
+
+	strcpy(emp.name, "Mohan Dass");
+	emp.id = 1234;
+	emp.date_joined.day = 8;
+	emp.date_joined.month = 1;
+	emp.date_joined.year = 2012;
+
+	cout << "Employee details:\n");
+	cout << "Name: " << emp.name << endl;
+	cout << "ID: " << emp.id << endl;
+	cout << "Date joined: " << emp.date_joined.day
+		 << "/" << emp.date_joined.month << "/"
+		 << emp.date_joined.year << endl;
+
+	return 0;
+}

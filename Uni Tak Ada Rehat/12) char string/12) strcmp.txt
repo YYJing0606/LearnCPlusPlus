@@ -1,0 +1,45 @@
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main()
+{
+	char s1[12] = "ABC COMPANY";
+	char s2[12] = "ABC COMPANY";
+	cout << "s1 = " << s1 << endl << "s2 = " << s2 << endl;
+
+	if (strcmp(s1, s2) == 0)
+		cout << "strings are equal\n";
+	else if (strcmp(s1, s2) < 0)
+		cout << "string s1 is less than s2\n";
+	else //if(strcmp( s1, s2 ) > 0)
+		cout << "string s1 is greater than s2\n";
+
+	cout << endl;
+	
+	char s3[12] = "ABC COMPANY";
+	char s4[12] = "ABC INC";
+	cout << "s3 = " << s3 << endl << "s4 = " << s4 << endl;
+
+	if (strcmp(s3, s4) == 0)
+		cout << "strings are equal\n";
+	else if (strcmp(s3, s4) < 0)
+		cout << "string s3 is less than s4\n";
+	else //if(strcmp( s3, s4 ) > 0)
+		cout << "string s3 is greater than s3\n";
+
+	cout << endl;
+
+	char s5[12] = "ABC CORP";
+	char s6[12] = "ABC COMPANY";
+	cout << "s5 = " << s5 << endl << "s6 = " << s6 << endl;
+
+	if (strcmp(s5, s6) == 0)
+		cout << "strings are equal\n";
+	else if (strcmp(s5, s6) < 0)
+		cout << "string s5 is less than s6\n";
+	else //if(strcmp( s5, s6 ) > 0)
+		cout << "string s5 is greater than s6\n";
+
+	return 0;
+}
